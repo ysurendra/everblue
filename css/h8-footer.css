@@ -87,6 +87,9 @@
 [data-sec="h8-footer"] .glow{position:absolute;left:28%;top:12%;width:44%;height:86%;background:radial-gradient(closest-side,rgba(127,160,230,0.28),rgba(127,160,230,0));pointer-events:none}
 [data-sec="h8-footer"] .fl{color:#C9D6F4;text-decoration:none}
 [data-sec="h8-footer"] .fl:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px}
+/* Reach us: underline only the number / email, not its label */
+[data-sec="h8-footer"] .fl.fr:hover,[data-sec="h8-footer"] .fl.fm:hover{text-decoration:none}
+[data-sec="h8-footer"] .fl.fr:hover .fv,[data-sec="h8-footer"] .fl.fm:hover .mv{text-decoration:underline;text-underline-offset:4px}
 [data-sec="h8-footer"] .fh{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#EDD166}
 [data-sec="h8-footer"] .fcol{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
 [data-sec="h8-footer"] .fv{color:#DCE4FA}
