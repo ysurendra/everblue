@@ -1,0 +1,51 @@
+/* H5 · Quality & trust: read the label. Hovering a row zooms the bottle to where that proof is printed. */
+[data-sec="h5-label"] a{color:#1C47B8}
+[data-sec="h5-label"] a:hover{color:#0A1F5C}
+[data-sec="h5-label"] button{font-family:inherit}
+[data-sec="h5-label"] button:focus-visible,[data-sec="h5-label"] a:focus-visible{outline:3px solid #D6B858;outline-offset:3px}
+@keyframes h5-label-h5Float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+@keyframes h5-label-h5Ripple{0%{transform:scale(0.6);opacity:0.55}100%{transform:scale(2.4);opacity:0}}
+@keyframes h5-label-h5In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){[data-sec="h5-label"] .h5z{transition:none!important}[data-sec="h5-label"] .h5a{animation:none!important;opacity:1!important;transform:none!important}}
+/* type standard: 40 px section title on phones */
+@media (max-width: 760px){
+  [data-sec="h5-label"] #h5-title{font-size:40px!important}
+  [data-sec="h5-label"]{min-height:0!important;padding-bottom:56px!important}
+  [data-sec="h5-label"] .h5-head,[data-sec="h5-label"] .h5-body{grid-template-columns:1fr!important}
+  [data-sec="h5-label"] .h5-hc{padding:56px 20px 0!important}
+  [data-sec="h5-label"] .h5-hl{border-right:0!important}
+  [data-sec="h5-label"] .h5-hc+.h5-hc{padding:20px 20px 40px!important}
+  [data-sec="h5-label"] .h5-hc p{font-size:18px!important}
+  [data-sec="h5-label"] .h5-vis{min-height:520px!important}
+  [data-sec="h5-label"] .h5-row{padding:24px 20px!important;gap:18px!important;grid-template-columns:52px 1fr!important}
+  [data-sec="h5-label"] .h5-tile{width:52px!important;height:52px!important;border-radius:14px!important}
+  [data-sec="h5-label"] .h5-row>span>span:first-child{font-size:22px!important}
+  [data-sec="h5-label"] .h5-cta{flex-direction:column;align-items:flex-start!important;gap:20px!important;padding:28px 20px!important;margin:24px 16px 0!important}
+  [data-sec="h5-label"] .h5-cta p{font-size:17px!important}
+}
+
+/* ---------- One screen: the section is exactly as tall as the window and its content scales with it (--k is "1px at 900px tall").
+   Phones and very short windows: at least one screen, taller only if the content needs it. ---------- */
+[data-sec="h5-label"]{min-height:100svh!important}
+[data-sec="h5-label"]:not(.h5on) .h5-row{animation:none!important;opacity:0}
+@media (min-width:761px) and (min-height:560px){
+  [data-sec="h5-label"]{height:100svh;min-height:0!important;padding-bottom:0!important;display:flex;flex-direction:column;--k:clamp(0.62px,min(calc(100svh / 900),calc(100vw / 1180)),1.25px)}
+  [data-sec="h5-label"]>section{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column}
+  [data-sec="h5-label"] .h5-hc{padding:clamp(56px,9.5svh,120px) 48px calc(32 * var(--k))!important}
+  [data-sec="h5-label"] #h5-title{font-size:clamp(34px,calc(60 * var(--k)),76px)!important;margin-top:calc(18 * var(--k))!important}
+  [data-sec="h5-label"] .h5-hc+.h5-hc p{font-size:clamp(15px,calc(20 * var(--k)),24px)!important}
+  [data-sec="h5-label"] .h5-body{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+  [data-sec="h5-label"] .h5-vis{min-height:0!important;container-type:size}
+  [data-sec="h5-label"] .h5-vis>div:first-child{bottom:52px!important}
+  [data-sec="h5-label"] .h5-vis>.h5a{bottom:74px!important}
+  [data-sec="h5-label"] .h5z img{height:min(600px,calc(100cqh - 104px))!important}
+  [data-sec="h5-label"] .h5-where{bottom:16px!important}
+  [data-sec="h5-label"] .h5-row{padding:calc(12 * var(--k)) clamp(24px,3.3vw,48px)!important;min-height:0!important}
+  [data-sec="h5-label"] .h5-row>span+span{gap:calc(7 * var(--k))!important}
+  [data-sec="h5-label"] .h5-row>span+span>span:nth-child(1){font-size:clamp(18px,calc(26 * var(--k)),32px)!important}
+  [data-sec="h5-label"] .h5-row>span+span>span:nth-child(2){font-size:clamp(13.5px,calc(16 * var(--k)),19px)!important;line-height:1.45!important}
+  [data-sec="h5-label"] .h5-cta{flex:none;width:100%;margin:calc(20 * var(--k)) auto!important;padding:calc(18 * var(--k)) 48px!important}
+  [data-sec="h5-label"] .h5-cta p{font-size:clamp(15px,calc(19 * var(--k)),22px)!important}
+  [data-sec="h5-label"] .h5-cta a{min-height:clamp(42px,calc(52 * var(--k)),58px)!important}
+}
+@media (min-width:761px) and (min-height:560px){[data-sec="h5-label"] .h5-cta{padding-right:max(48px,calc(124px - max(0px,(100vw - 1360px) / 2)))!important}} /* clear of the floating WhatsApp button */

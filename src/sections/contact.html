@@ -1,0 +1,135 @@
+<section class="ct" data-sec="contact" aria-labelledby="ct-title">
+<div class="ct-glow" aria-hidden="true"></div>
+<div class="ct-wrap">
+
+<!-- Intro -->
+<header class="ct-intro">
+<p class="ct-eyebrow">CONTACT US</p>
+<h1 id="ct-title" class="ct-h1">Let’s talk<br><span>supply.</span></h1>
+<p class="ct-lead">Buying in bulk for your business, or want to bring Everblu to your area? Choose one below, tell us a little, and we’ll take it from there.</p>
+</header>
+
+<div class="ct-grid">
+<div class="ct-main">
+
+<!-- C1 · Enquiry type switch (deep links: #bulk, #distributor) -->
+<div class="ct-switch-wrap">
+<span id="bulk" class="ct-anc" aria-hidden="true"></span><span id="distributor" class="ct-anc" aria-hidden="true"></span>
+<p class="ct-step-k" id="ct-type-label">1 · WHAT CAN WE HELP WITH?</p>
+<div class="ct-switch" role="tablist" aria-labelledby="ct-type-label">
+<button type="button" class="ct-tab" role="tab" id="ct-tab-bulk" aria-controls="ct-panel-bulk" aria-selected="true" data-type="bulk">
+<span class="ct-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+<span class="ct-tab-t"><span class="ct-tab-n">Bulk purchase</span><span class="ct-tab-d">Regular or one-off supply for your business</span></span>
+</button>
+<button type="button" class="ct-tab" role="tab" id="ct-tab-distributor" aria-controls="ct-panel-distributor" aria-selected="false" tabindex="-1" data-type="distributor">
+<span class="ct-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+<span class="ct-tab-t"><span class="ct-tab-n">Become a distributor</span><span class="ct-tab-d">Supply Everblu in your town or region</span></span>
+</button>
+</div>
+</div>
+
+<div class="ct-card">
+
+<!-- C2 · Bulk purchase form -->
+<div class="ct-panel" role="tabpanel" id="ct-panel-bulk" aria-labelledby="ct-tab-bulk">
+<form class="ct-form" data-form="bulk" novalidate>
+<div class="ct-fhead">
+<h2 class="ct-h2">Bulk purchase enquiry</h2>
+<p class="ct-fsub">Fields marked <span class="ct-req" aria-hidden="true">*</span><span class="ct-sr">with an asterisk</span> are required.</p>
+</div>
+<div class="ct-fields">
+<div class="ct-f"><label for="b-business">Business name <span class="ct-req" aria-hidden="true">*</span></label><input id="b-business" name="business" type="text" autocomplete="organization" required><p class="ct-err" id="b-business-err"></p></div>
+<div class="ct-f"><label for="b-name">Contact name <span class="ct-req" aria-hidden="true">*</span></label><input id="b-name" name="name" type="text" autocomplete="name" required><p class="ct-err" id="b-name-err"></p></div>
+<div class="ct-f"><label for="b-phone">Phone <span class="ct-req" aria-hidden="true">*</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="ct-err" id="b-phone-err"></p></div>
+<div class="ct-f"><label for="b-email">Email <span class="ct-req" aria-hidden="true">*</span></label><input id="b-email" name="email" type="email" autocomplete="email" required><p class="ct-err" id="b-email-err"></p></div>
+<div class="ct-f ct-f-wide"><label for="b-city">City / location <span class="ct-req" aria-hidden="true">*</span></label><input id="b-city" name="city" type="text" autocomplete="address-level2" required><p class="ct-err" id="b-city-err"></p></div>
+<fieldset class="ct-f ct-f-wide ct-chips">
+<legend>Product interest</legend>
+<div class="ct-chip-row">
+<label class="ct-chip"><input type="checkbox" name="product" value="200 ml"><span>200 ml</span></label>
+<label class="ct-chip"><input type="checkbox" name="product" value="500 ml"><span>500 ml</span></label>
+<label class="ct-chip"><input type="checkbox" name="product" value="1 L"><span>1 L</span></label>
+<label class="ct-chip"><input type="checkbox" name="product" value="Not sure yet"><span>Not sure yet</span></label>
+</div>
+</fieldset>
+<div class="ct-f ct-f-wide"><label for="b-volume">Approximate volume</label><input id="b-volume" name="volume" type="text" aria-describedby="b-volume-hint"><p class="ct-hint" id="b-volume-hint">Roughly how much, and how often. For example, a number of cases a month.</p></div>
+<div class="ct-f ct-f-wide"><label for="b-message">Message</label><textarea id="b-message" name="message" rows="4"></textarea></div>
+</div>
+<div class="ct-actions">
+<button type="submit" class="ct-submit">Send enquiry <span class="ar" aria-hidden="true">→</span></button>
+<p class="ct-alt">Prefer email? <a href="mailto:sales@everblu.in">sales@everblu.in</a></p>
+</div>
+<p class="ct-formerr" role="alert"></p>
+</form>
+</div>
+
+<!-- C3 · Distributor form -->
+<div class="ct-panel" role="tabpanel" id="ct-panel-distributor" aria-labelledby="ct-tab-distributor" hidden>
+<form class="ct-form" data-form="distributor" novalidate>
+<div class="ct-fhead">
+<h2 class="ct-h2">Distributor enquiry</h2>
+<p class="ct-fsub">Fields marked <span class="ct-req" aria-hidden="true">*</span><span class="ct-sr">with an asterisk</span> are required.</p>
+</div>
+<div class="ct-fields">
+<div class="ct-f"><label for="d-company">Company <span class="ct-req" aria-hidden="true">*</span></label><input id="d-company" name="company" type="text" autocomplete="organization" required><p class="ct-err" id="d-company-err"></p></div>
+<div class="ct-f"><label for="d-name">Contact name <span class="ct-req" aria-hidden="true">*</span></label><input id="d-name" name="name" type="text" autocomplete="name" required><p class="ct-err" id="d-name-err"></p></div>
+<div class="ct-f"><label for="d-phone">Phone <span class="ct-req" aria-hidden="true">*</span></label><input id="d-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="ct-err" id="d-phone-err"></p></div>
+<div class="ct-f"><label for="d-email">Email <span class="ct-req" aria-hidden="true">*</span></label><input id="d-email" name="email" type="email" autocomplete="email" required><p class="ct-err" id="d-email-err"></p></div>
+<div class="ct-f ct-f-wide"><label for="d-region">Region of interest <span class="ct-req" aria-hidden="true">*</span></label><input id="d-region" name="region" type="text" required aria-describedby="d-region-hint"><p class="ct-hint" id="d-region-hint">The town, district or area you would like to supply.</p><p class="ct-err" id="d-region-err"></p></div>
+<div class="ct-f ct-f-wide"><label for="d-setup">Current distribution set-up</label><textarea id="d-setup" name="setup" rows="3" aria-describedby="d-setup-hint"></textarea><p class="ct-hint" id="d-setup-hint">For example, what you distribute today, your vehicles and storage, and who you supply.</p></div>
+<div class="ct-f ct-f-wide"><label for="d-message">Message</label><textarea id="d-message" name="message" rows="4"></textarea></div>
+</div>
+<div class="ct-actions">
+<button type="submit" class="ct-submit">Send enquiry <span class="ar" aria-hidden="true">→</span></button>
+<p class="ct-alt">Prefer email? <a href="mailto:sales@everblu.in">sales@everblu.in</a></p>
+</div>
+<p class="ct-formerr" role="alert"></p>
+</form>
+</div>
+
+<!-- Confirmation (shown after a valid submit) -->
+<div class="ct-done" hidden tabindex="-1" aria-live="polite">
+<span class="ct-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+<h2 class="ct-h2 ct-done-t">Thank you<span class="ct-done-name"></span>.</h2>
+<p class="ct-done-p" data-done="mail">Your email app should now be open with your enquiry filled in. Press send there and it will reach our sales team at <a href="mailto:sales@everblu.in">sales@everblu.in</a>.</p>
+<p class="ct-done-p" data-done="sent" hidden>Your enquiry has been sent to our sales team.</p>
+<div class="ct-done-a">
+<a class="ct-submit ct-remail" href="mailto:sales@everblu.in" data-done="mail">Open email again <span class="ar" aria-hidden="true">→</span></a>
+<button type="button" class="ct-link ct-again">Start a new enquiry</button>
+</div>
+</div>
+
+</div>
+
+<!-- C6 · What happens next -->
+<section class="ct-next" aria-labelledby="ct-next-t">
+<p class="ct-step-k" id="ct-next-t">WHAT HAPPENS NEXT</p>
+<ol class="ct-steps">
+<li><span class="ct-sn">01</span><h3>We read your enquiry</h3><p>Your details reach the Everblu sales team.</p></li>
+<li><span class="ct-sn">02</span><h3>We get in touch</h3><p>Someone from our team replies by phone or email within [RESPONSE TIME].</p></li>
+<li><span class="ct-sn">03</span><h3>We work out the details</h3><p>Sizes, quantities and delivery for your business, or the next steps for supplying your area.</p></li>
+</ol>
+</section>
+</div>
+
+<aside class="ct-side" aria-label="Other ways to reach us">
+<!-- C4 · Direct channels -->
+<div class="ct-box">
+<p class="ct-step-k">TALK TO US</p>
+<div class="ct-lgrid">
+<a href="https://wa.me/" target="_blank" rel="noopener" class="ct-lc"><span class="ct-li" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="ct-lt">WhatsApp</span><span class="ct-lv">[WHATSAPP NUMBER]</span><span class="ct-la" aria-hidden="true">Chat →</span></a>
+<a href="tel:" class="ct-lc"><span class="ct-li" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ct-lt">Call us</span><span class="ct-lv">[PHONE NUMBER]</span><span class="ct-la" aria-hidden="true">Call →</span></a>
+<a href="mailto:sales@everblu.in" class="ct-lc"><span class="ct-li" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ct-lt">Email</span><span class="ct-lv">sales@everblu.in</span><span class="ct-la" aria-hidden="true">Write →</span></a>
+</div>
+</div>
+<!-- C5 · Address & business hours -->
+<div class="ct-box ct-box-dk">
+<p class="ct-step-k">FIND US</p>
+<div class="ct-fr"><svg class="ct-fi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span class="ct-fk">Address</span><span class="ct-fv">[ADDRESS]</span></span></div>
+<div class="ct-fr"><svg class="ct-fi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="ct-fk">Business hours</span><span class="ct-fv">[BUSINESS HOURS]</span></span></div>
+</div>
+</aside>
+</div>
+
+</div>
+</section>

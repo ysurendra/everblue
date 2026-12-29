@@ -1,0 +1,122 @@
+/* Everblu: global base + page shell (nav, menu panel, floating WhatsApp, hero) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#F7F8FA;color:#0A1F5C;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+img{max-width:none}
+
+/* Every page is one full-viewport scroller: the section scripts read their scroll from it. */
+.ev-root{position:fixed;inset:0;overflow:hidden;background:#F7F8FA;color:#0A1F5C;font-family:'Instrument Sans',system-ui,sans-serif}
+.ev-scroll{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ev-skip-link{position:absolute;left:16px;top:-60px;z-index:200;padding:10px 16px;border-radius:999px;background:#0A1F5C;color:#fff;font-weight:600;text-decoration:none}
+.ev-skip-link:focus{top:16px}
+
+/* Nav: floats over the page. Logo left; Enquire now | Menu on the right. */
+.nv{position:sticky;top:0;z-index:60;height:108px;margin-bottom:-108px;padding:19px 20px 0;box-sizing:border-box;pointer-events:none}
+.nv-in{height:70px;padding:0 40px;pointer-events:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;border-radius:20px;background:rgba(0,0,0,0.05);-webkit-backdrop-filter:blur(5px) saturate(110%);backdrop-filter:blur(5px) saturate(110%);box-shadow:inset 1px 1px 1px rgba(255,255,255,0.75),inset -1px -1px 1px rgba(255,255,255,0.35),inset 0 0 12px rgba(255,255,255,0.25);transition:background 450ms,border-color 450ms}
+[data-tone="dk"] .nv-in{background:rgba(255,255,255,0.08);box-shadow:inset 1px 1px 1px rgba(255,255,255,0.45),inset -1px -1px 1px rgba(255,255,255,0.2),inset 0 0 12px rgba(255,255,255,0.12)}
+[data-open="1"] .nv-in{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fab{position:absolute;right:40px;bottom:40px;z-index:70;width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.75);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 18px 40px -18px rgba(10,31,92,0.45);transition:opacity 500ms,transform 600ms cubic-bezier(0.16,1,0.3,1)}
+.fab::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#1C47B8;filter:blur(22px);opacity:0.55}
+.fab img{position:relative;width:40px;height:40px;display:block}
+.fab:hover{transform:translateY(-3px)}
+.fab:focus-visible{outline:3px solid #D6B858;outline-offset:4px}
+[data-hero="1"] ~ .fab,[data-end="1"] ~ .fab,[data-open="1"] ~ .fab{opacity:0;pointer-events:none;transform:translateY(12px)}
+.nv-r{display:flex;align-items:center;gap:22px}
+.nv-sep{width:1px;height:14px;background:currentColor;opacity:0.25;transition:background 450ms}
+[data-tone="lt"] .nv-sep{color:#0A1F5C}[data-tone="dk"] .nv-sep{color:#FFFFFF}
+[data-open="1"] .nv-sep{color:#FFFFFF}
+.mi{display:inline-flex;flex-direction:column;gap:5px;width:22px}
+.mi i{display:block;height:1.5px;background:currentColor;transition:transform 450ms cubic-bezier(0.16,1,0.3,1),width 450ms}
+.mi i:last-child{width:14px;margin-left:auto}
+.nv-menu:hover .mi i:last-child{width:22px}
+[data-open="1"] .mi i:first-child{transform:translateY(3.25px) rotate(45deg)}
+[data-open="1"] .mi i:last-child{width:22px;transform:translateY(-3.25px) rotate(-45deg)}
+.nv a,.nv button{pointer-events:auto}
+.nv-menu{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:44px;font-family:'Instrument Sans',system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;transition:color 450ms cubic-bezier(0.33,0,0.15,1)}
+.nv-menu .lb-c{display:none}
+[data-open="1"] .nv-menu .lb-o{display:none}
+[data-open="1"] .nv-menu .lb-c{display:inline}
+.nv-logo{display:block}
+.nv-logo img{height:40px;width:auto;display:block;transition:height 600ms cubic-bezier(0.16,1,0.3,1)}
+.nv-cta{display:inline-flex;align-items:center;gap:10px;height:44px;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;transition:color 450ms cubic-bezier(0.33,0,0.15,1)}
+.nv-cta .ar{transition:transform 400ms cubic-bezier(0.16,1,0.3,1)}
+.nv-cta:hover .ar{transform:translateX(4px)}
+.nv-menu:hover,.nv-cta:hover{opacity:0.75}
+.nv-menu:focus-visible,.nv-cta:focus-visible,.nv-logo:focus-visible{outline:3px solid #D6B858;outline-offset:4px}
+[data-tone="lt"] .nv-menu,[data-tone="lt"] .nv-cta{color:#0A1F5C}
+[data-tone="dk"] .nv-menu,[data-tone="dk"] .nv-cta{color:#FFFFFF}
+[data-top="1"] .nv-logo img{height:44px}
+
+/* Header hides on the way down and returns on the first scroll up (js/scroll.js sets data-nav) */
+.nv{transition:transform 260ms cubic-bezier(0.16,1,0.3,1)}
+[data-nav="hide"]:not([data-open="1"]) .nv{transform:translateY(-110%);transition-duration:420ms}
+@media (prefers-reduced-motion: reduce){.nv{transition:none}}
+
+/* Skip button on the hero */
+.skip{all:unset;cursor:pointer;position:absolute;right:40px;bottom:40px;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 20px;border-radius:999px;font-family:'Instrument Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF;background:rgba(38,40,46,0.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 -1.5px 0 rgba(255,255,255,0.6),inset 0 1px 0 rgba(255,255,255,0.08),0 10px 30px -14px rgba(0,0,0,0.5);transition:color 450ms 100ms,transform 450ms cubic-bezier(0.16,1,0.3,1)}
+.skip::before{content:"";position:absolute;left:-15%;right:-15%;top:110%;height:220%;border-radius:42%;background:#FFFFFF;z-index:-1;transition:top 650ms cubic-bezier(0.16,1,0.3,1),border-radius 650ms}
+.skip:hover::before{top:-55%;border-radius:38%}
+.skip:hover{color:#0A1F5C;transform:translateY(-1px)}
+.skip:active{transform:translateY(0) scale(0.97)}
+.skip:focus-visible{outline:3px solid #D6B858;outline-offset:4px}
+.skip .sa{display:inline-flex}
+
+/* Hero (H1): sapling scene (assets/sapling, three.js) in an iframe; the poster (the scene's first frame) shows until it loads */
+.h1hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#F3F4F6}
+.h1hero > picture > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h1hero > .h1scene{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
+.h1hero > .skip{z-index:2}
+
+/* Menu panel */
+.mp{position:sticky;top:0;z-index:59;height:0;pointer-events:none}
+.mp-in{position:absolute;left:0;right:0;top:0;height:100vh;overflow:hidden;pointer-events:none}
+[data-open="1"] .mp .mp-in{pointer-events:auto}
+.mp-scrim{position:absolute;inset:0;background:rgba(6,18,58,0.55);opacity:0;transition:opacity 700ms cubic-bezier(0.33,0,0.15,1)}
+[data-open="1"] .mp .mp-scrim{opacity:1}
+.mp-pan{position:absolute;right:0;top:0;bottom:0;width:42%;background:#1C47B8;color:#FFFFFF;transform:translateX(101%);transition:transform 800ms cubic-bezier(0.76,0,0.24,1)}
+[data-open="1"] .mp .mp-pan{transform:none}
+.mp-l{position:absolute;left:64px;top:150px}
+.mp-l a{display:block;color:#FFFFFF;text-decoration:none;font-size:60px;line-height:1.18;font-weight:400;letter-spacing:-0.035em;opacity:0;transform:translateX(24px);transition:opacity 500ms,transform 800ms cubic-bezier(0.16,1,0.3,1),color 300ms}
+.mp-l a:hover,.mp-l a[aria-current="page"]{color:#EDD166}
+[data-open="1"] .mp .mp-l a{opacity:1;transform:none}
+[data-open="1"] .mp .mp-l a:nth-child(1){transition-delay:300ms}[data-open="1"] .mp .mp-l a:nth-child(2){transition-delay:360ms}[data-open="1"] .mp .mp-l a:nth-child(3){transition-delay:420ms}[data-open="1"] .mp .mp-l a:nth-child(4){transition-delay:480ms}
+.mp-b{position:absolute;left:64px;right:40px;bottom:40px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;white-space:nowrap;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.4;color:rgba(255,255,255,0.75);opacity:0;transition:opacity 600ms 500ms}
+[data-open="1"] .mp .mp-b{opacity:1}
+.mp-b a{color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.mp-b a:hover{color:#EDD166}
+.mp-b .mp-tg{margin:0 0 4px;color:rgba(255,255,255,0.7)}
+.mp-b a svg{flex:none;opacity:0.85}
+.mp-so{display:flex;gap:24px}
+.nv-sep{position:relative}
+.nv-sep::after{content:"";position:absolute;left:0;top:-15px;width:1px;height:calc(100vh - 64px);background:currentColor;transform:scaleY(0);transform-origin:50% 22px;will-change:transform;transition:transform 260ms cubic-bezier(0.55,0,1,0.45)}
+[data-open="1"] .nv-sep::after{transform:scaleY(1);transition:transform 900ms cubic-bezier(0.22,1,0.36,1) 560ms}
+
+@media (max-width: 900px){
+  .mp-pan{width:min(100%,520px)}
+}
+@media (max-width: 760px){
+  .nv{height:84px;margin-bottom:-84px;padding:12px 12px 0}
+  .nv-in{height:60px;padding:0 18px;border-radius:16px}
+  .nv-logo img,[data-top="1"] .nv-logo img{height:30px}
+  .nv-r{gap:14px}
+  .nv-cta{font-size:11px;letter-spacing:0.12em;gap:6px}
+  .nv-menu{font-size:11px;letter-spacing:0.12em}
+  .nv-menu .lb-o,.nv-menu .lb-c{display:none!important}
+  .nv-sep::after{display:none}
+  .mp-pan{width:100%}
+  .mp-l{left:28px;top:120px}
+  .mp-l a{font-size:42px}
+  .mp-b{left:28px;right:28px;bottom:32px;white-space:normal}
+  .fab{right:16px;bottom:16px;width:56px;height:56px}
+  .fab img{width:26px;height:26px}
+  .skip{right:20px;bottom:24px}
+  /* Phones: the page scrolls inside .ev-scroll, so the browser bar never hides and 100vh would
+     overshoot the visible screen. Use the visible height (svh), falling back to vh. */
+  /* Keep Skip clear of the scene's own bottom controls (progress bar, fullscreen, swipe hint). */
+  .h1hero > .skip{top:84px;bottom:auto;right:12px;height:36px;padding:0 14px 0 16px}
+}
+@media (prefers-reduced-motion: reduce){.nv *,.mp *,.nv-sep::after{transition:none!important}}
+
+/* smaller, tucked into the corner, so it does not sit on the sections' own buttons */
+@media (min-width:761px){.fab{right:28px;bottom:24px;width:76px;height:76px}.fab img{width:32px;height:32px}}

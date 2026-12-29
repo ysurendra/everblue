@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="credits" content="Earth day, cloud, normal and specular maps by Solar System Scope https://www.solarsystemscope.com/textures/ under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ resized and converted to WebP and PNG"><title>Sapling</title>
+<style>*{box-sizing:border-box}html{scrollbar-width:none;color:#fff;background:#101c12;font:14px system-ui}::-webkit-scrollbar{display:none}body{height:2800svh;margin:0}#maharashtra{pointer-events:none;width:min(94vw,105svh);height:auto;display:none;position:fixed;top:50%;left:50%}canvas{display:block;position:fixed;inset:0}footer{z-index:1;padding:60px 4vw max(18px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(#0000,#0008);align-items:center;gap:10px;display:flex;position:fixed;inset:auto 0 0}button{pointer-events:auto;cursor:pointer;color:inherit;font:inherit;background:0 0;border:0;align-items:center;gap:9px;padding:10px;display:flex}svg{stroke:currentColor;fill:none;stroke-width:1.7px;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}#hint,#loading,#reset{white-space:nowrap;text-shadow:0 1px 5px #000;position:fixed;left:50%;transform:translate(-50%)}#hint,#reset{letter-spacing:.04em;align-items:center;gap:10px;display:flex;bottom:max(70px,10svh)}#reset{white-space:nowrap;background:#1117;border-radius:30px;padding:8px 13px;position:static;transform:none}#loading{z-index:2;top:48%}.track{background:#fff4;border-radius:3px;flex:1;height:2px}#fill{transform-origin:0;background:#fff;height:100%}[hidden]{display:none!important}#follow{white-space:nowrap;text-shadow:0 1px 4px #000;gap:7px;padding:9px 4px;font-size:12px}#follow:before{content:"";border:1px solid;border-radius:50%;width:7px;height:7px}#follow[aria-pressed=true]:before{background:#c1ed94;border-color:#c1ed94}footer.isolated{pointer-events:auto;opacity:0;transition:opacity .32s}footer.isolated:hover{opacity:1}footer.isolated:has(:focus-visible){opacity:1}</style>  <script>if(location.protocol==='file:')document.write('<script src="./maps.js"><\/script>')</script>
+<style>
+/* Inside the host page the frame stays see-through until its first picture is drawn: the host's poster shows meanwhile. */
+html.emb{background:transparent}html.on canvas{transition:opacity .4s}html.emb:not(.on) canvas{opacity:0}html.fail #loading{display:none}
+</style>
+<script>
+/* Start fetching the first scene's textures now, instead of after app.js has loaded and run. */
+if(location.protocol!=='file:')['nor_gl.webp','diff.webp','disp.webp','arm.webp','stem_albedo.webp','stem_normal.webp','stem_height.webp','stem_ao.webp','stem_roughness.webp','albedo.webp','normal.webp','height.webp','ao.webp','roughness.webp','opacity.png','everblu.webp'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='image';l.crossOrigin='anonymous';l.href='./tex/'+f;document.head.appendChild(l)});
+/* The browser can take the graphics context away (GPU memory, sleep, driver reset), which leaves the screen blank.
+   Then: show the host's poster, reload this frame and come back at the same place. After 3 losses in a row, keep the poster. */
+(function(){var H=document.documentElement,emb=window.parent!==window;if(emb)H.classList.add('emb');
+var m=/p=([\d.]+)&n=(\d+)/.exec(location.hash),n=m?+m[2]:0,gone=false;
+if(m)document.addEventListener('DOMContentLoaded',function(){scrollTo(0,m[1]*(H.scrollHeight-innerHeight))});
+function fail(){H.classList.remove('on');H.classList.add('fail');if(emb)parent.postMessage({sapling:'dead'},'*')}
+window.__evFail=fail;
+function lost(){if(gone)return;gone=true;window.__evOff=true;window.__evFrame=null;H.classList.remove('on');if(performance.now()>60000)n=0;if(n>=3)return fail();
+var p=scrollY/Math.max(1,H.scrollHeight-innerHeight);
+function again(){if(document.hidden)return;document.removeEventListener('visibilitychange',again);location.replace('#p='+p.toFixed(5)+'&n='+(n+1));location.reload()}
+document.addEventListener('visibilitychange',again);setTimeout(again,300)}
+var g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){var c=g.call(this,t,o);
+if(/webgl/.test(t)){if(c)this.addEventListener('webglcontextlost',lost);else fail()}return c}})();
+</script>
+<script defer src="./assets/app.js"></script>
+<script>
+/* Report how light the area under the host page's header is (top ~110px at 10%, 50%, 90% width). */
+(function(){if(window.parent===window)return;
+var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true}),last=null,at=0,sy=-1,t=0;cv.width=60;cv.height=6;
+/* app.js calls this right after drawing, while the frame is still readable. Reading back is slow, so: 4 times a
+   second while the scene scrolls, otherwise every 0.7 seconds (the picture eases on a little after the scroll stops). */
+window.__evFrame=function(){document.documentElement.classList.add('on');var now=performance.now(),wait=(scrollY===sy?700:250)-(now-at);
+if(wait>0){if(!t)t=setTimeout(function(){t=0;window.__evDraw()},wait);return}
+at=now;sy=scrollY;var c=document.querySelector('canvas');if(!c||!c.width)return;
+try{var hh=Math.min(110,innerHeight)*c.height/innerHeight;cx.drawImage(c,0,0,c.width,hh,0,0,60,6);var d=cx.getImageData(0,0,60,6).data}catch(e){return}
+var out=[[3,9],[27,33],[51,57]].map(function(r){var s=0,n=0;for(var y=0;y<6;y++)for(var x=r[0];x<r[1];x++){var i=(y*60+x)*4;s+=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255;n++}return s/n});
+var key=out.map(function(v){return v.toFixed(2)}).join();if(key===last)return;last=key;
+parent.postMessage({sapling:'lum',l:out},'*')};})();
+</script>
+<script>
+/* Tell the host page (Everblu home) when scrolling past the scene's start or end, so it can scroll on. */
+(function(){if(window.parent===window)return;
+function edge(dy){var max=document.documentElement.scrollHeight-innerHeight;return(dy>0&&scrollY>=max-2)||(dy<0&&scrollY<=2)}
+function send(dy){parent.postMessage({sapling:'scroll',dy:dy},'*')}
+/* The host says when the hero is only partly on screen ("away"): then every scroll belongs to the page. */
+var away=false;addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.everblu==='away'){away=!!e.data.on;
+/* fully off screen: stop drawing */
+var off=!!e.data.off;if(window.__evOff&&!off&&window.__evDraw)window.__evDraw();window.__evOff=off;
+/* also lock this frame's own scroller: Chrome scrolls it natively even under pointer-events:none */
+document.documentElement.style.overflow=away?'hidden':''}});
+function take(e,dy){if(away){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();send(dy)}else if(edge(dy))send(dy)}
+addEventListener('wheel',function(e){if(!e.ctrlKey)take(e,e.deltaY*(e.deltaMode===1?16:1))},{passive:false,capture:true});
+/* screenY, not clientY: the frame itself moves while the page scrolls */
+var ty=null;addEventListener('touchstart',function(e){ty=e.touches[0].screenY},{passive:true,capture:true});
+addEventListener('touchmove',function(e){if(ty===null)return;var y=e.touches[0].screenY,dy=ty-y;ty=y;take(e,dy)},{passive:false,capture:true});
+/* Scroll direction inside the scene, so the host header can hide and show. */
+var ly=scrollY;addEventListener('scroll',function(){var d=scrollY-ly;if(Math.abs(d)<3)return;ly=scrollY;parent.postMessage({sapling:'dir',d:scrollY<=2?-1:d},'*')},{passive:true});})();
+</script>
+</head>
+<body>
+<div id="loading" role="status">Loading scene…</div>
+<footer hidden>
+<div id="hint"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>Scroll to grow</div>
+<button id="reset" hidden><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .8 6"/></svg>Start over</button>
+<button id="follow" aria-pressed="true">Mouse follow on</button><div class="track" role="progressbar" aria-label="Scene progress" aria-valuenow="0"><div id="fill"></div></div>
+<button aria-label="Fullscreen" id="full"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</footer></body></html>
+
+
+
+
+
+
+
+
+

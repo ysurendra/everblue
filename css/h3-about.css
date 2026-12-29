@@ -1,0 +1,38 @@
+/* H3 · About us. The Our range blue (--everblu-range-bg, set by h4-range) rises into the bottom on scroll. */
+[data-sec="h3-about"]{container-type:inline-size;font-family:'Instrument Sans',system-ui,sans-serif;color:#0A1F5C;background:#F7F8FA}
+[data-sec="h3-about"] a:focus-visible{outline:3px solid #D6B858;outline-offset:3px}
+[data-sec="h3-about"] .w2-eb{margin:0;font-size:13px;font-weight:700;letter-spacing:0.14em}
+[data-sec="h3-about"] .w2-abrun{position:relative;background:#F6F8FE}
+[data-sec="h3-about"] .w2-abov{--bw:0;position:relative;z-index:5;min-height:730px;overflow:hidden;background:#F6F8FE;display:flex;align-items:flex-start;padding-top:150px;box-sizing:border-box}
+[data-sec="h3-about"] .w2-abov::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--everblu-range-bg,#2F61E2);opacity:var(--bw);transition:background 800ms linear}
+[data-sec="h3-about"] .w2-abw2{position:absolute;left:-12.7%;width:127.6%;bottom:-113px;height:366px;pointer-events:none;filter:blur(57px);opacity:var(--bw);transform:translateY(calc((1 - var(--bw)) * 180px)) scaleY(calc(-0.6 - var(--bw) * 0.4));transform-origin:50% 50%}
+[data-sec="h3-about"] .w2-abw2 path{fill:var(--everblu-range-bg,#2F61E2);transition:fill 800ms linear}
+[data-sec="h3-about"] .w2-abin{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:7fr 5fr;box-sizing:border-box}
+[data-sec="h3-about"] .w2-abc{padding:0 48px;display:flex;flex-direction:column;justify-content:flex-end}
+[data-sec="h3-about"] .w2-abl h2{margin:22px 0 0;font-size:5cqw;line-height:1.04;font-weight:500;letter-spacing:-0.04em}
+[data-sec="h3-about"] .w2-abr{opacity:0;transform:translateY(24px);transition:opacity 800ms cubic-bezier(0.16,1,0.3,1) var(--d,0ms),transform 1000ms cubic-bezier(0.16,1,0.3,1) var(--d,0ms)}
+[data-sec="h3-about"] .w2-go .w2-abr{opacity:1;transform:none}
+[data-sec="h3-about"] .w2-khy2{position:relative;white-space:nowrap}
+[data-sec="h3-about"] .w2-khy2::after{content:"";position:absolute;left:0;right:0.3em;bottom:-0.06em;height:0.08em;border-radius:99px;background:#D6B858;transform:scaleX(0);transform-origin:0 50%;transition:transform 1100ms cubic-bezier(0.16,1,0.3,1) 600ms}
+[data-sec="h3-about"] .w2-go .w2-khy2::after{transform:scaleX(1)}
+[data-sec="h3-about"] .w2-abrs{color:#0A1F5C;font-weight:600;font-size:16px;text-decoration:none}
+[data-sec="h3-about"] .w2-abrs:hover{text-decoration:underline;text-underline-offset:4px}
+@container (max-width: 700px){
+  [data-sec="h3-about"] .w2-abin{grid-template-columns:1fr;gap:8px;padding:0}
+  [data-sec="h3-about"] .w2-abc{grid-row:auto;padding:24px 22px;border-top:0;border-bottom:0}
+  [data-sec="h3-about"] .w2-abl{border-right:0}
+  [data-sec="h3-about"] .w2-abl h2{font-size:10cqw}
+}
+@media (prefers-reduced-motion: reduce){[data-sec="h3-about"] .w2-abr{opacity:1;transform:none;transition:none}[data-sec="h3-about"] .w2-khy2::after{transform:scaleX(1);transition:none}}
+/* type standard (H5–H7): 13 px eyebrow, 60 px title, 40 px on phones */
+[data-sec="h3-about"] .w2-eb{font-size:13px!important;font-weight:700!important;letter-spacing:0.16em!important;color:#8A93A8!important}
+[data-sec="h3-about"] .w2-abl h2{font-size:60px!important;line-height:1.04!important;letter-spacing:-0.035em!important}
+@container (max-width: 700px){[data-sec="h3-about"] .w2-abl h2{font-size:40px!important}}
+@media (max-width: 760px){[data-sec="h3-about"] .w2-abl h2{font-size:40px!important}}
+
+/* ---------- One screen: the section is exactly as tall as the window and its content scales with it (--k is "1px at 900px tall").
+   Phones and very short windows: at least one screen, taller only if the content needs it. ---------- */
+[data-sec="h3-about"] .w2-abov{min-height:100svh;align-items:center;padding:110px 0 130px}
+@media (min-width:761px) and (min-height:560px){
+  [data-sec="h3-about"] .w2-abov{height:100svh;min-height:0;padding:90px 0 14svh}
+}

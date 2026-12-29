@@ -1,0 +1,105 @@
+/* H7 · Coverage & reach ("From Shirpur to your town") */
+[data-sec="h7-names"] button{font-family:inherit}
+[data-sec="h7-names"] a:focus-visible,[data-sec="h7-names"] button:focus-visible{outline:3px solid #D6B858;outline-offset:2px}
+[data-sec="h7-names"]{container-type:inline-size}
+[data-sec="h7-names"] .nlist{display:flex;flex-direction:column;border-bottom:1px solid #E6E9EF}
+[data-sec="h7-names"] .nlist>.nrow:first-child{border-top:none}
+[data-sec="h7-names"] .nrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:22px 0 24px;border-top:1px solid #E6E9EF;opacity:0;transform:translateY(24px);transition:opacity 900ms cubic-bezier(0.16,1,0.3,1) var(--d),transform 1100ms cubic-bezier(0.16,1,0.3,1) var(--d)}
+[data-sec="h7-names"] .go .nrow{opacity:1;transform:none}
+[data-sec="h7-names"] .nname{font-size:38px;line-height:1.05;font-weight:500;letter-spacing:-0.035em;color:#0A1F5C;transition:color 500ms ease,transform 700ms cubic-bezier(0.16,1,0.3,1);display:inline-block}
+[data-sec="h7-names"] .nkm{flex:none;font-size:15px;font-weight:600;color:#0A1F5C;font-variant-numeric:tabular-nums}
+[data-sec="h7-names"] .go .nlist:hover .nrow:not(:hover) .nname{color:#D5DCE8}
+[data-sec="h7-names"] .nrow.on .nname{transform:translateX(8px)}
+[data-sec="h7-names"] .nrow.on .nname{color:#1C47B8}
+[data-sec="h7-names"] .nd{fill:#E3E9F5;stroke:#FFFFFF;stroke-width:1;cursor:pointer;transition:fill 600ms cubic-bezier(0.16,1,0.3,1)}
+[data-sec="h7-names"] .zd .nd.on{fill:#1C47B8;transition-delay:820ms}
+[data-sec="h7-names"] .npt{fill:#FFFFFF;stroke-width:2;transition:r 500ms cubic-bezier(0.16,1,0.3,1),fill 500ms ease}
+[data-sec="h7-names"] .npt{stroke:#1C47B8}
+[data-sec="h7-names"] .npt.on{r:7;stroke:none}
+[data-sec="h7-names"] .npt.on{fill:#E0B43A}
+[data-sec="h7-names"] .nlbl.on{fill:#E0B43A;font-weight:700;stroke:none}
+[data-sec="h7-names"] .nlbl{font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:600;fill:#0A1F5C;paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round;pointer-events:none;transition:fill 500ms ease}
+[data-sec="h7-names"] .zm{transform:translate(270.0px,205.0px) scale(0.5709) translate(-500px,-412px);transition:transform 1700ms cubic-bezier(0.65,0,0.2,1) 500ms}
+[data-sec="h7-names"] .go .zm{transform:none}
+[data-sec="h7-names"] .zl{opacity:0;transition:opacity 700ms ease}
+[data-sec="h7-names"] .zd .zl{opacity:1}
+[data-sec="h7-names"] .nhome{font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:700;fill:#0A1F5C;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+/* thrown bottle */
+[data-sec="h7-names"] .fly{position:absolute;left:0;top:0;width:30px;height:87px;margin:-44px 0 0 -15px;offset-rotate:0deg;offset-distance:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(10,31,92,0.25))}
+[data-sec="h7-names"] .fly .spin{width:30px;height:87px}
+@keyframes h7-names-flyA{0%{offset-distance:0%;opacity:0;transform:scale(0.85)}8%{opacity:1}82%{offset-distance:100%;opacity:1;transform:scale(1)}100%{offset-distance:100%;opacity:0;transform:translateY(14px) scale(0.55)}}
+@keyframes h7-names-flyB{0%{offset-distance:0%;opacity:0;transform:scale(0.85)}8%{opacity:1}82%{offset-distance:100%;opacity:1;transform:scale(1)}100%{offset-distance:100%;opacity:0;transform:translateY(14px) scale(0.55)}}
+[data-sec="h7-names"] .fly.a{animation:h7-names-flyA 1000ms cubic-bezier(0.45,0,0.25,1) both}
+[data-sec="h7-names"] .fly.b{animation:h7-names-flyB 1000ms cubic-bezier(0.45,0,0.25,1) both}
+[data-sec="h7-names"] .splash{position:absolute;width:0;height:0;pointer-events:none}
+[data-sec="h7-names"] .splash i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid #7FA0E6;opacity:0}
+@keyframes h7-names-splA{0%{transform:scale(0.2);opacity:0.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes h7-names-splB{0%{transform:scale(0.2);opacity:0.9}100%{transform:scale(1.6);opacity:0}}
+[data-sec="h7-names"] .splash.a i{animation:h7-names-splA 900ms cubic-bezier(0.16,1,0.3,1) 780ms both}
+[data-sec="h7-names"] .splash.b i{animation:h7-names-splB 900ms cubic-bezier(0.16,1,0.3,1) 780ms both}
+[data-sec="h7-names"] .splash.a i+i,[data-sec="h7-names"] .splash.b i+i{animation-delay:900ms}
+[data-sec="h7-names"] .ncard{opacity:0;transition:opacity 500ms ease}
+[data-sec="h7-names"] .zd .ncard{opacity:1}
+[data-sec="h7-names"] .ncard .nci{opacity:0;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease}
+[data-sec="h7-names"] .ncard.on .nci{opacity:1;transform:none;transition:opacity 600ms cubic-bezier(0.16,1,0.3,1) 700ms,transform 700ms cubic-bezier(0.16,1,0.3,1) 700ms}
+[data-sec="h7-names"] .h7btn{transition:transform 500ms cubic-bezier(0.16,1,0.3,1)}
+[data-sec="h7-names"] .h7btn:hover{transform:translateY(-2px)}
+[data-sec="h7-names"] .h7link{color:#0A1F5C;font-weight:600!important;text-decoration:none}
+[data-sec="h7-names"] .h7link:hover{text-decoration:underline}
+@container (max-width: 700px){
+[data-sec="h7-names"] .nhead{grid-template-columns:1fr!important}
+[data-sec="h7-names"] .nhead>div{border-right:0!important;padding:40px 22px 20px!important}
+[data-sec="h7-names"] .nh2{font-size:40px!important}
+[data-sec="h7-names"] .nstage{grid-template-columns:1fr!important}
+[data-sec="h7-names"] .nstage>div{border-right:0!important;padding:22px!important}
+[data-sec="h7-names"] .nside{order:-1}
+[data-sec="h7-names"] .mapbox{transform:scale(0.405);transform-origin:0 0;height:262px!important}
+[data-sec="h7-names"] .ncard{position:static!important;width:auto!important;margin-top:16px;box-shadow:none!important;padding:0!important}
+[data-sec="h7-names"] .nname{font-size:34px}
+[data-sec="h7-names"] .nrow{padding:16px 0 18px}
+[data-sec="h7-names"] .ncol{gap:32px!important}
+[data-sec="h7-names"] .nbar{flex-direction:column;align-items:flex-start!important;padding:22px!important}
+/* added: keep the unscaled 850px map layout box from widening the phone column */
+[data-sec="h7-names"] .nstage{grid-template-columns:minmax(0,1fr)!important}
+
+}
+@media (prefers-reduced-motion: reduce){
+[data-sec="h7-names"] .zm{transition:none!important}
+[data-sec="h7-names"] .zl{transition:none!important}
+[data-sec="h7-names"] .nrow,[data-sec="h7-names"] .nname,[data-sec="h7-names"] .nd,[data-sec="h7-names"] .ncard .nci,[data-sec="h7-names"] .h7btn{transition:none!important}
+[data-sec="h7-names"] .nrow{opacity:1;transform:none}
+[data-sec="h7-names"] .fly,[data-sec="h7-names"] .splash{display:none}
+[data-sec="h7-names"] .zd .nd.on{transition-delay:0ms}
+}
+/* added: the 850px map box must not widen the stage below 1440; clip it inside its column */
+[data-sec="h7-names"] .nside{min-width:0;overflow:hidden}
+/* mobile prop: chosen by viewport width */
+[data-sec="h7-names"]{min-height:1120px;padding-bottom:80px}
+@media (max-width: 760px){[data-sec="h7-names"]{min-height:0;padding-bottom:0}}
+
+/* ---------- One screen: the section is exactly as tall as the window and its content scales with it (--k is "1px at 900px tall").
+   Phones and very short windows: at least one screen, taller only if the content needs it. ---------- */
+[data-sec="h7-names"]{min-height:100svh}
+@media (min-width:761px) and (min-height:560px){
+  [data-sec="h7-names"]{height:100svh;min-height:0;padding-bottom:0;--k:clamp(0.62px,min(calc(100svh / 900),calc(100vw / 1180)),1.25px)}
+  [data-sec="h7-names"]>section{height:100%;display:flex;flex-direction:column}
+  [data-sec="h7-names"] .nhead>div{padding:clamp(56px,9.5svh,120px) 48px calc(32 * var(--k))!important}
+  [data-sec="h7-names"] .nh2{font-size:clamp(34px,calc(60 * var(--k)),76px)!important;margin-top:calc(18 * var(--k))!important}
+  [data-sec="h7-names"] .nhead>div+div{gap:calc(8 * var(--k))!important}
+  [data-sec="h7-names"] .nhead>div+div p{font-size:clamp(15px,calc(20 * var(--k)),24px)!important}
+  [data-sec="h7-names"] .nhead .h7link{margin-top:calc(8 * var(--k))!important}
+  [data-sec="h7-names"] .nstage{flex:1 1 0;min-height:0;grid-template-columns:clamp(250px,30vw,410px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)}
+  [data-sec="h7-names"] .ncol{padding:calc(20 * var(--k)) clamp(24px,2.8vw,40px) calc(24 * var(--k)) 48px!important;gap:calc(16 * var(--k))!important;min-height:0}
+  [data-sec="h7-names"] .ncol>div:last-child{padding-top:calc(18 * var(--k))!important}
+  [data-sec="h7-names"] .ncol>div:last-child p{font-size:clamp(16px,calc(22 * var(--k)),26px)!important}
+  [data-sec="h7-names"] .ncol>div:last-child a{margin-top:calc(6 * var(--k))!important}
+  [data-sec="h7-names"] .nrow{padding:calc(17 * var(--k)) 0 calc(19 * var(--k))}
+  [data-sec="h7-names"] .nname{font-size:clamp(22px,calc(38 * var(--k)),48px)}
+  [data-sec="h7-names"] .nside{padding:0!important}
+  [data-sec="h7-names"] .mapbox{position:absolute!important;left:0;top:0;transform-origin:0 0}
+  [data-sec="h7-names"] .ncard{right:clamp(20px,2.8vw,40px)!important;bottom:clamp(18px,3.6svh,40px)!important;width:min(300px,calc(100% - 40px))!important;padding:calc(20 * var(--k)) 22px!important}
+  [data-sec="h7-names"] .ncard>p:nth-child(2){font-size:clamp(20px,calc(28 * var(--k)),32px)!important}
+  [data-sec="h7-names"] .ncard>p:nth-child(3){font-size:clamp(13px,calc(15 * var(--k)),17px)!important}
+  [data-sec="h7-names"] .ncard .h7btn{min-height:clamp(42px,calc(52 * var(--k)),56px)!important;margin-top:calc(14 * var(--k))!important}
+}
+@media (min-width:761px) and (min-height:560px){[data-sec="h7-names"] .ncard{right:max(40px,calc(124px - max(0px,(100vw - 1360px) / 2)))!important;width:min(300px,calc(100% - 144px))!important}} /* clear of the floating WhatsApp button */
