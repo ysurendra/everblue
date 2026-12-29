@@ -15,7 +15,7 @@ Pages: index.html (Home), about.html (About Us), contact.html.
 Open index.html in a browser, or run `python3 -m http.server 8000` in this folder and visit http://localhost:8000
 
 ## Still needed from the client (placeholders on the site)
-[WHATSAPP NUMBER], [PHONE NUMBER], [ADDRESS], [BUSINESS HOURS], [RESPONSE TIME], WhatsApp link (wa.me/<number>),
+[RESPONSE TIME], confirmation of the phone and WhatsApp numbers (currently the sample-looking +91 98765 43210 / 43211 from Figma),
 social links (Instagram/LinkedIn/Facebook), Privacy/Terms pages, hero storyboard animation (H1 uses a placeholder image),
 licence numbers / "XX" figures on About, form service endpoint (`FORM_ENDPOINT` in js/contact.js; until then forms open an email to sales@everblu.in).
 # everblue
