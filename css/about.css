@@ -1341,16 +1341,6 @@ a.g3-fr:hover > span{color:rgba(255,255,255,0.85)}
   .rc-p text,.rc-home text{font-size:25px}
   .rc-rt{font-size:22px}
 }
-/* phones: enquiry text and contact list end above the bottle */
-@media (max-width:760px) and (min-height:540px){
-  .of [data-sec="h8-footer"] .ecol{padding-top:calc(54 * var(--u))!important}
-  .of [data-sec="h8-footer"] .eh2{margin-top:calc(8 * var(--u))!important;font-size:calc(35 * var(--u))!important}
-  .of [data-sec="h8-footer"] .ecol > div{margin-top:calc(14 * var(--u))!important;gap:2px 18px!important}
-  .of [data-sec="h8-footer"] .ecta{min-height:46px}
-  .of [data-sec="h8-footer"] .rcol{top:calc(284 * var(--u))!important}
-  .of [data-sec="h8-footer"] .lc{padding:calc(9 * var(--u)) 0!important}
-}
-
 /* ---------- Coverage & reach: map, list and the three roles share one screen ---------- */
 @media (min-width:761px) and (min-height:560px){
   .of > .hero ~ .tvm{display:flex;flex-direction:column;height:100svh}
