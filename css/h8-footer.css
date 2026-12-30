@@ -4,22 +4,21 @@
 [data-sec="h8-footer"] .run{height:300vh;position:relative}
 [data-sec="h8-footer"] .stage{position:sticky;top:0;height:100vh;min-height:700px;overflow:hidden}
 /* clocks from --p (0..1) */
-[data-sec="h8-footer"] .stage{--e:clamp(0,calc((var(--p) - 0.06) / 0.46),1);--m:calc(1 - var(--e));--hh:clamp(0,calc((var(--p) - 0.36) / 0.24),1);--hf:clamp(0,calc((var(--p) - 0.56) / 0.1),1);--k:clamp(0,calc((var(--p) - 0.66) / 0.22),1);
+[data-sec="h8-footer"] .stage{--e:clamp(0,calc((var(--p) - 0.06) / 0.46),1);--m:calc(1 - var(--e));--hh:clamp(0,calc((var(--p) - 0.36) / 0.3),1);--k:clamp(0,calc((var(--p) - 0.66) / 0.22),1);
   --sx:-20px;--sy:-1.5vh;--ss:0.07;--sr:-7.3deg;--fr:-3deg;--ph:76vh}
 [data-sec="h8-footer"] .enq{position:absolute;left:0;right:0;top:0;height:var(--ph);transform:translateY(calc(var(--e) * -100%))}
 [data-sec="h8-footer"] .grad{position:absolute;inset:0;background:linear-gradient(180deg,#2F61E2 0%,#2556D6 30%,#1C47B8 50%,#10307F 72%,#081538 100%);transform:translateY(calc(var(--m) * var(--ph)));-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,0.55) calc(var(--m) * 120px),#000 calc(var(--m) * 260px));mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,0.55) calc(var(--m) * 120px),#000 calc(var(--m) * 260px))}
+/* one hand and one bottle, never swapped: palm (h8-hand-v2), then the bottle, then the same hand's fingers (h8-hand-fingers) in front.
+   Both .handbox layers must share the same box so the fingers line up. */
 /* bottle: drawn at its final (in-hand) place; --m pulls it back to the enquiry pose */
 [data-sec="h8-footer"] .btl{position:absolute;left:calc(50% + 20px);bottom:24.2vh;height:69vh;width:auto;margin-left:-11.24vh;transform-origin:50% 50%;
   transform:translate(calc(var(--m) * var(--sx)),calc(var(--m) * var(--sy))) scale(calc(1 + var(--m) * var(--ss))) rotate(calc(var(--fr) + var(--m) * (var(--sr) - var(--fr))));
   filter:url(#h8opq) drop-shadow(0 30px 34px rgba(10,31,92,0.22))}
 [data-sec="h8-footer"] .bclip{position:absolute;inset:0}
-[data-sec="h8-footer"] .combo{position:absolute;left:calc(50% - 18.4vh);top:5.5vh;height:93.7vh;width:auto;opacity:var(--hf);pointer-events:none}
-[data-sec="h8-footer"] .btl,[data-sec="h8-footer"] .handbox{opacity:calc(1 - var(--hf))}
 [data-sec="h8-footer"] .gwave{position:absolute;left:-13.8%;width:127.6%;top:0;height:318px;pointer-events:none;transform:translateY(calc(var(--m) * var(--ph) - 22px)) scaleY(-1);filter:blur(40px);opacity:var(--m)}
 [data-sec="h8-footer"] .split .hlM{display:none!important}
-[data-sec="h8-footer"] .handbox{position:absolute;left:50%;bottom:0;height:60.6vh;width:37.8vh;margin-left:-16.7vh;transform:translateY(calc((1 - var(--hh)) * 105%))}
+[data-sec="h8-footer"] .handbox{position:absolute;left:50%;bottom:0;height:60.6vh;width:37.8vh;margin-left:-16.7vh;transform:translateY(calc((1 - var(--hh) * var(--hh) * (3 - 2 * var(--hh))) * 105%))}
 [data-sec="h8-footer"] .handbox img{position:absolute;inset:0;width:100%;height:100%}
-[data-sec="h8-footer"] .hfront{opacity:var(--hf)}
 [data-sec="h8-footer"] .ftxt{opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 26px))}
 [data-sec="h8-footer"] .ecta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#D6B858;color:#06123A;text-decoration:none;font-size:16px;font-weight:600;transition:transform 500ms cubic-bezier(0.16,1,0.3,1),background 400ms ease}
 [data-sec="h8-footer"] .ecta:hover{background:#E0C46A;transform:translateY(-2px)}
@@ -133,7 +132,6 @@
 [data-sec="h8-footer"] .ico{width:34px;height:34px}
 [data-sec="h8-footer"] .ct .v{font-size:14px}
 [data-sec="h8-footer"] .btl{height:52vh;bottom:20vh;margin-left:-8.48vh}
-[data-sec="h8-footer"] .combo{height:70.6vh;top:27vh;left:calc(50% - 15.5vh)}
 [data-sec="h8-footer"] .handbox{height:49vh;width:30.6vh;margin-left:-13.5vh;bottom:0}
 [data-sec="h8-footer"] .split{grid-template-columns:1fr!important;padding:30px 22px 0!important;text-align:center}
 [data-sec="h8-footer"] .split .hl{font-size:10.5cqw!important;white-space:normal!important;padding-top:0!important}
