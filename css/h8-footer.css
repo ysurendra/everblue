@@ -38,13 +38,11 @@
 }
 [data-sec="h8-footer"] .btt:focus-visible{outline:3px solid #D6B858;outline-offset:4px}
 @keyframes h8-footer-bttspin{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
-/* Home: round "Back to top!" badge on wide screens, plain label on phones */
-[data-sec="h8-footer"] .btt-ring .btt-txt{display:none}
+/* round "Back to top!" badge, same on every page and screen size */
 [data-sec="h8-footer"] .btt-ring img{display:block;transform-origin:50% 60%}
 @media (prefers-reduced-motion: no-preference){
 [data-sec="h8-footer"] .btt-ring:hover img,[data-sec="h8-footer"] .btt-ring:focus-visible img{animation:h8-footer-bttb 900ms cubic-bezier(0.45,0,0.25,1) 1}
 }
-@container (min-width: 700.02px){
 [data-sec="h8-footer"] .btt-ring{bottom:73px;display:block;width:86px;height:86px;border-radius:50%}
 [data-sec="h8-footer"] .btt-ring > span{display:none}
 [data-sec="h8-footer"] .btt-ring .btt-txt{display:block;position:absolute;inset:0;overflow:visible;fill:#FFFFFF;letter-spacing:0;text-anchor:middle;transform:rotate(180deg);transform-origin:50% 50%}
@@ -52,7 +50,6 @@
 [data-sec="h8-footer"] .btt-ring:hover .btt-txt,[data-sec="h8-footer"] .btt-ring:focus-visible .btt-txt{animation-play-state:paused}
 [data-sec="h8-footer"] .btt-ring i{position:absolute;left:19px;top:18.5px;width:48px;height:48px;border:0;box-shadow:0 0 0 1.2px rgba(201,214,244,0.5)}
 [data-sec="h8-footer"] .btt-ring img{width:28px;height:28px}
-}
 @media (prefers-reduced-motion: reduce){
 [data-sec="h8-footer"] .btt-ring .btt-txt,[data-sec="h8-footer"] .btt-ring:hover .btt-txt,[data-sec="h8-footer"] .btt-ring:focus-visible .btt-txt{animation:none}
 }
@@ -101,6 +98,11 @@
 [data-sec="h8-footer"] .soc:hover{background:#FFFFFF;color:#0A1F5C;border-color:#FFFFFF}
 @container (max-width: 700px){
 [data-sec="h8-footer"] .btt{right:20px;bottom:24px}
+/* same badge at 68px, tucked under the big logo and beside the wrist */
+[data-sec="h8-footer"] .btt-ring{right:14px;bottom:4px;width:68px;height:68px}
+[data-sec="h8-footer"] .btt-ring .btt-txt{width:100%;height:100%}
+[data-sec="h8-footer"] .btt-ring i{left:15px;top:14.6px;width:38px;height:38px}
+[data-sec="h8-footer"] .btt-ring img{width:22px;height:22px}
 [data-sec="h8-footer"] .stage{--sx:0px;--sy:34vh;--ss:-0.5;--sr:-10deg;--ph:94vh}
 [data-sec="h8-footer"] .ecol{left:0!important;right:0!important;width:auto!important;top:0!important;bottom:auto!important;padding:100px 22px 0!important;transform:none!important}
 [data-sec="h8-footer"] .enq{min-height:0!important}
@@ -140,6 +142,8 @@
 [data-sec="h8-footer"] .hlD{display:none!important}
 [data-sec="h8-footer"] .split .hlM{display:none!important}
 [data-sec="h8-footer"] .biglogo{bottom:3vh!important;width:92vw!important}
+/* keep the logo letters at least 76px up, clear of the round badge below them */
+[data-sec="h8-footer"] .biglogo:has(+ .btt-ring){bottom:max(3vh,calc(76px - 10.7vw))!important}
 [data-sec="h8-footer"] .mfoot{display:block!important}
 
 }

@@ -24,8 +24,8 @@ for name in sorted(os.listdir(os.path.join(ROOT, 'src/pages'))):
         return re.sub(r'\{\{cur:(\w+)\}\}', lambda k: ' aria-current="page"' if k.group(1) == page else '', n)
     html = re.sub(r'<!-- @nav (\w+) -->', nav, html)
     html = html.replace('<!-- @fab -->', read('src/partials/fab.html'))
-    # back-to-top button: Home has the round badge, other pages the plain label
-    html = html.replace('<!-- @btt -->', read('src/partials/btt-home.html' if name == 'index.html' else 'src/partials/btt.html'))
+    # back-to-top button: the round badge, same on every page (about.html has its own copy)
+    html = html.replace('<!-- @btt -->', read('src/partials/btt.html'))
     css = [ICONS, FONTS, '<link rel="stylesheet" href="css/base.css">'] + ['<link rel="stylesheet" href="css/%s.css">' % s for s in secs if exists('css/%s.css' % s)]
     js = ['<script src="js/scroll.js"></script>', '<script src="js/shell.js"></script>'] + ['<script src="js/%s.js"></script>' % s for s in secs if exists('js/%s.js' % s)]
     html = html.replace('<!-- @head -->', '\n'.join(css)).replace('<!-- @scripts -->', '\n'.join(js))
