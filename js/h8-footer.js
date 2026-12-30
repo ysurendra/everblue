@@ -15,8 +15,16 @@
     }
     function on() { if (!raf) raf = requestAnimationFrame(upd); }
     document.addEventListener('scroll', on, { passive: true, capture: true });
-    window.addEventListener('resize', on);
-    upd();
+    // phones: where the contact list ends, so the bottle can start below it whatever the screen or text size
+    var list = el.querySelector('.rcol'), enq = el.querySelector('.enq');
+    function fit() {
+      if (list && enq) el.style.setProperty('--lend', Math.ceil(list.getBoundingClientRect().bottom - enq.getBoundingClientRect().top) + 'px');
+      on();
+    }
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (typeof ResizeObserver !== 'undefined' && list) new ResizeObserver(fit).observe(list);
+    upd(); fit();
 
     var btScroll = 0;
     // two copies: beside the hand (wide screens) and in the footer links (phones)
