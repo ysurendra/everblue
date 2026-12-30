@@ -4,7 +4,8 @@
 [data-sec="h3-about"] .w2-eb{margin:0;font-size:13px;font-weight:700;letter-spacing:0.14em}
 [data-sec="h3-about"] .w2-abrun{position:relative;background:#F6F8FE}
 [data-sec="h3-about"] .w2-abov{--bw:0;position:relative;z-index:5;min-height:730px;overflow:hidden;background:#F6F8FE;display:flex;align-items:flex-start;padding-top:150px;box-sizing:border-box}
-[data-sec="h3-about"] .w2-abov::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--everblu-range-bg,#2F61E2);opacity:var(--bw);transition:background 800ms linear}
+/* The seam: always the full range blue at the very bottom, so there is no line against the next section; only its height grows with scroll (--bh). */
+[data-sec="h3-about"] .w2-abov::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;pointer-events:none;background:var(--everblu-range-bg,#2F61E2);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.844) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.5) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.156) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.844) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.5) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.156) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0) 100%);transform:scaleY(var(--bh,0));transform-origin:50% 100%;transition:background 800ms linear}
 [data-sec="h3-about"] .w2-abw2{position:absolute;left:-12.7%;width:127.6%;bottom:-113px;height:366px;pointer-events:none;filter:blur(57px);opacity:var(--bw);transform:translateY(calc((1 - var(--bw)) * 180px)) scaleY(calc(-0.6 - var(--bw) * 0.4));transform-origin:50% 50%}
 [data-sec="h3-about"] .w2-abw2 path{fill:var(--everblu-range-bg,#2F61E2);transition:fill 800ms linear}
 [data-sec="h3-about"] .w2-abin{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:7fr 5fr;box-sizing:border-box}
@@ -30,9 +31,12 @@
 @container (max-width: 700px){[data-sec="h3-about"] .w2-abl h2{font-size:40px!important}}
 @media (max-width: 760px){[data-sec="h3-about"] .w2-abl h2{font-size:40px!important}}
 
-/* ---------- One screen: the section is exactly as tall as the window and its content scales with it (--k is "1px at 900px tall").
-   Phones and very short windows: at least one screen, taller only if the content needs it. ---------- */
-[data-sec="h3-about"] .w2-abov{min-height:100svh;align-items:center;padding:110px 0 130px}
-@media (min-width:761px) and (min-height:560px){
-  [data-sec="h3-about"] .w2-abov{height:100svh;min-height:0;padding:90px 0 14svh}
+/* ---------- As tall as the content, with even space around it. The blue rise fits in the bottom padding, so it stays clear of the text. ---------- */
+[data-sec="h3-about"] .w2-abov{min-height:0;padding:120px 0 280px}
+[data-sec="h3-about"] .w2-abw2{height:250px;bottom:-105px;filter:blur(40px)}
+/* phones: tighter space above and below; the blue rise is smaller so it stays clear of the text */
+@media (max-width:760px){
+  [data-sec="h3-about"] .w2-abov{padding:40px 0 150px}
+  [data-sec="h3-about"] .w2-abov::after{height:120px}
+  [data-sec="h3-about"] .w2-abw2{height:170px;bottom:-80px;filter:blur(28px)}
 }
