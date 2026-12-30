@@ -97,9 +97,10 @@
 [data-sec="h8-footer"] .soc{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);color:#FFFFFF;transition:background 300ms ease,border-color 300ms ease}
 [data-sec="h8-footer"] .soc:hover{background:#FFFFFF;color:#0A1F5C;border-color:#FFFFFF}
 @container (max-width: 700px){
-[data-sec="h8-footer"] .btt{right:20px;bottom:24px}
-/* same badge at 68px, tucked under the big logo and beside the wrist */
-[data-sec="h8-footer"] .btt-ring{right:14px;bottom:4px;width:68px;height:68px}
+/* phones: the badge sits in the footer links, right of "Made with love by EBR" (the one by the hand is hidden) */
+[data-sec="h8-footer"] .stage .btt{display:none}
+[data-sec="h8-footer"] .mfoot{position:relative}
+[data-sec="h8-footer"] .btt-ring{right:22px;bottom:32px;width:68px;height:68px}
 [data-sec="h8-footer"] .btt-ring .btt-txt{width:100%;height:100%}
 [data-sec="h8-footer"] .btt-ring i{left:15px;top:14.6px;width:38px;height:38px}
 [data-sec="h8-footer"] .btt-ring img{width:22px;height:22px}
@@ -142,8 +143,6 @@
 [data-sec="h8-footer"] .hlD{display:none!important}
 [data-sec="h8-footer"] .split .hlM{display:none!important}
 [data-sec="h8-footer"] .biglogo{bottom:3vh!important;width:92vw!important}
-/* keep the logo letters at least 76px up, clear of the round badge below them */
-[data-sec="h8-footer"] .biglogo:has(+ .btt-ring){bottom:max(3vh,calc(76px - 10.7vw))!important}
 [data-sec="h8-footer"] .mfoot{display:block!important}
 
 }

@@ -19,8 +19,8 @@
     upd();
 
     var btScroll = 0;
-    var btt = el.querySelector('.btt');
-    if (btt) btt.addEventListener('click', function (ev) {
+    // two copies: beside the hand (wide screens) and in the footer links (phones)
+    el.querySelectorAll('.btt').forEach(function (btt) { btt.addEventListener('click', function (ev) {
       ev.preventDefault();
       var sc = el.parentElement;
       while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
@@ -35,7 +35,7 @@
       tgt.addEventListener('wheel', stop, { passive: true }); tgt.addEventListener('touchstart', stop, { passive: true });
       function step(now) { var t = Math.min(1, (now - t0) / dur); tgt.scrollTop = from * (1 - ease(t)); if (t < 1) btScroll = requestAnimationFrame(step); else stop(); }
       btScroll = requestAnimationFrame(step);
-    });
+    }); });
 
     if (typeof IntersectionObserver === 'undefined') { el.classList.add('in'); }
     else {
